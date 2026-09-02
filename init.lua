@@ -203,5 +203,3 @@ vim.keymap.set("n", "<leader>c", function()
 end, { desc = "Close buffer safely" })
 
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit Terminal Mode" })
-
-
