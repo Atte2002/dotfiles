@@ -48,21 +48,42 @@ require("lazy").setup({
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     opts = {
-      ensure_installed = { "c", "cpp", "lua", "bash", "json", "vim" },
+      ensure_installed = { "c", "cpp", "lua", "bash", "json", "vim", "markdown", "markdown_inline", "latex" },
       highlight = { enable = true },
     },
   },
 
-  -- LSP with clangd for C/C++
   {
-    "neovim/nvim-lspconfig",
-    dependencies = { "hrsh7th/cmp-nvim-lsp" },
+    "jbyuki/nabla.nvim",
+  },
+
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-mini/mini.nvim" },
+    ft = { "markdown" },
     config = function()
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
-      vim.lsp.config("clangd", { capabilities = capabilities })
-      vim.lsp.enable("clangd")
+      require('render-markdown').setup({
+        latex = { enabled = false },
+        win_options = { conceallevel = { rendered = 2 } },
+      })
     end,
   },
+
+  -- LSP with clangd for C/C++
+  {
+  "neovim/nvim-lspconfig",
+  dependencies = { "hrsh7th/cmp-nvim-lsp" },
+  config = function()
+    local capabilities = require("cmp_nvim_lsp").default_capabilities()
+    vim.lsp.config("clangd", {
+      capabilities = capabilities,
+      init_options = {
+        fallbackFlags = { "-std=c23" }, -- clangd < 18: "-std=c2x"
+      },
+    })
+    vim.lsp.enable("clangd")
+  end,
+},
 
   -- Completion
   {
